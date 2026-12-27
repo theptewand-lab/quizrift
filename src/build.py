@@ -13,4 +13,4 @@ open('../index.html','w',encoding='utf8').write(f'''<!DOCTYPE html>
 <script>
 const ART={ART};
 {r('art.js')}
-{''.join(r(f) for f in ['core.js','sound.js','mini.js','adv.js','qform.js','host.js','start.js'])}</script></body></html>''')
+{''.join(r(f) for f in ['core.js','demo.js','sound.js','mini.js','adv.js','qform.js','host.js','start.js'])}</script></body></html>''')
