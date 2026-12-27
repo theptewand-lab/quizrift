@@ -108,6 +108,8 @@ volt(){for(let k=0;k<14;k++)this.n([220,1760,440,990,1320][k%5],t+k*.055,.05,'sq
 champ(){for(let k=0;k<8;k++){this.n(k===7?80:190+k*22,t+k*.11+(k===7?.2:0),.14,'sine',.5,40);this.z(t+k*.11,.08,1500+k*300,.3,300,'bandpass',1,1)}},
 astra(){for(let k=0;k<9;k++){const f=2600-k*140;this.n(f,t+k*.11,.3,'triangle',.08,f/5,1);this.z(t+.2+k*.11,.18,900,.2,120,'lowpass',1,1)}},
 tempo(){[60,64,67,72,76,79,84,88].forEach((m,i)=>{this.n(mf(m),t+i*.12,.6,'triangle',.14,0,1);this.n(mf(m-12),t+i*.12,.3,'square',.04)})},
+shade(){this.n(110,t,1.1,'sine',.3,55,1);[69,72,76,75,81].forEach((m,i)=>{this.n(mf(m),t+.3+i*.12,.16,'triangle',.12,0,1);this.z(t+.3+i*.12,.09,6500,.26,1500,'bandpass',3,1)});this.z(t+1,.4,3500,.4,120,'lowpass',1,1)},
+cocoa(){[72,76,79,84,79,84,88,91].forEach((m,i)=>this.n(mf(m),t+i*.09,.16,'square',.07,0,1));this.n(1400,t+.8,.35,'sine',.16,120,1);this.n(75,t+1.12,.4,'sine',.6,30);this.z(t+1.12,.4,700,.4,90,'lowpass',1,1)},
 skye(){this.n(300,t,.3,'triangle',.14,1800,1);for(let k=0;k<12;k++)this.z(t+.3+k*.06,.07,5200-k*180,.22,900,'bandpass',4,1)},
 nova(){this.n(400,t,.6,'triangle',.16,3200,1);this.n(3200,t+.6,.6,'triangle',.14,400,1);this.z(t+.58,.2,6000,.3,0,'highpass',1,1)}}[u]||(()=>{})).call(this)}};
 {const v=(()=>{try{return JSON.parse(localStorage.getItem('lastcore.snd'))}catch{return null}})();if(Array.isArray(v))[Snd.on,Snd.mu,Snd.vo]=v;

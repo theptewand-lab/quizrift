@@ -1,7 +1,7 @@
 r=lambda f:open(f,encoding='utf8').read()
 import json,base64
 u=lambda f:'data:image/webp;base64,'+base64.b64encode(open('img/'+f+'.webp','rb').read()).decode()
-H='blaze ember marina kraken terra boulder zephyr gale frost aurora volt nova champ astra tempo skye'.split()
+H='blaze ember marina kraken terra boulder zephyr gale frost aurora volt nova champ astra tempo skye shade cocoa'.split()
 ART=json.dumps({'maps':[u(f'map{i}') for i in range(7)],'tre':[u(f'tr{i}') for i in range(36)],'pets':{p:u('pet_'+p) for p in 'foxy puffy leafy fluffy chilly sparky luna sunny'.split()},'bosses':[u(f'boss{i}') for i in range(6)],'mons':[u(f'mon{i}') for i in range(6)],'places':[[u(f'lm{w}{k}') for k in range(5)] for w in range(6)],'heroes':{h:u('hero_'+h) for h in H}})
 open('../index.html','w',encoding='utf8').write(f'''<!DOCTYPE html>
 <html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">

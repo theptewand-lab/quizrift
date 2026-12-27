@@ -91,7 +91,7 @@ function cmd(c){Snd.wake();
   if(c==='go'){if(!PL().length)return toast('รอผู้เล่นเข้าห้องก่อน หรือกด "เพิ่มบอท" เพื่อลองเล่น');G.phase='play';G.end=Date.now()+G.cfg.mins*6e4;render();cast();Snd.fx('start');Snd.say('Welcome to Quiz Rift! Let the adventure begin!',1)}
   if(c==='fin'){if(!H.sure){H.sure=1;ctlUp();setTimeout(()=>{H.sure=0;ctlUp()},3500);return}H.sure=0;finish()}
   if(c==='new'){Net.close();clearInterval(window.hiv);G=null;store.set('host3',null);setup()}
-  if(c==='bots'){const k=Object.keys(CH);for(let i=0;i<8;i++)join('bot'+uid(),'Bot '+(PL().length+1),k[rnd(12)],true)}
+  if(c==='bots'){const k=Object.keys(CH);for(let i=0;i<8;i++)join('bot'+uid(),'Bot '+(PL().length+1),k[rnd(k.length)],true)}
   if(c==='raid')raid();if(c==='dbl'){G.dbl=Date.now()+6e4;cast();ctlUp();Snd.fx('power');Snd.say('Double points!',1)}if(c==='heal'){Net.pub('s',{k:'heal'});Snd.fx('heal');toast('เติมหัวใจแล้ว')}if(c==='more'){G.end+=3e5;toast('เพิ่ม 5 นาที');save()}
   if(c==='pz'){if(G.pz){G.end+=Date.now()-G.pz;G.pz=0}else G.pz=Date.now();Snd.fx('pause');cast();ctlUp()}
   if(c==='atk'){G.noa=!G.noa;save();ctlUp();toast(G.noa?'ปิดปืนใหญ่ป่วนเพื่อนแล้ว':'เปิดปืนใหญ่ป่วนเพื่อนแล้ว')}

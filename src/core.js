@@ -22,7 +22,9 @@ nova:['Mirror Dash|พุ่งกระจก','Prism Light|แสงปริ�
 champ:['Flying Knee|เข่าลอย','Golden Aura|ออร่าทอง','Fighting Spirit|ใจนักสู้','Power Punch|หมัดส่งพลัง'],
 astra:['Book Smash|ตำราฟาด','Meteor|อุกกาบาต','Moonlight|แสงจันทร์รักษา','Star Dust|ละอองดาว'],
 tempo:['Lute Swing|ฟาดพิณ','High Note|โน้ตเสียงสูง','Sweet Melody|ทำนองหวาน','Music Arrow|ลูกศรดนตรี'],
-skye:['Bow Strike|คันธนูฟาด','Crystal Spell|เวทคริสตัล','First Aid|ปฐมพยาบาล','Triple Shot|ยิงสามดอก']};
+skye:['Bow Strike|คันธนูฟาด','Crystal Spell|เวทคริสตัล','First Aid|ปฐมพยาบาล','Triple Shot|ยิงสามดอก'],
+shade:['Moon Blade|ดาบจันทร์','Night Mist|หมอกราตรี','Quiet Rest|พักในเงา','Star Dart|ดาวซัด'],
+cocoa:['Whisk Swing|ฟาดตะกร้อ','Sugar Storm|พายุน้ำตาล','Sweet Treat|ขนมเติมใจ','Candy Shot|ยิงลูกกวาด']};
 const skillOf=(ch,k)=>SKILL[ch]['fmsa'.indexOf(k)].split('|');
 /* name, element, main class, ultimate, what it does */
 const CH={
@@ -33,7 +35,8 @@ zephyr:['Swirly',3,'m','SKY HEIST','ฉกแต้ม 300 และโจมต
 frost:['Snowy',4,'m','TIME FREEZE','แช่แข็งมอนสเตอร์ 2 ตา และโจมตี 2 หน่วย'],aurora:['Luma',4,'s','CLEAR SKY','ตัดตัวเลือกผิด ใน 3 คำถามถัดไป'],
 volt:['Byte',5,'a','OVERRIDE','แฮ็กท่าไม้ตายของฮีโร่คนอื่นมาใช้แบบสุ่ม'],nova:['Mimi',5,'a','MIRROR','ตอบผิดเมื่อไร มอนสเตอร์เจ็บแทน ตลอดการสู้นี้'],
 champ:['Champ',6,'f','EIGHT LIMBS','หมัด ศอก เข่า เตะ แรง 3 หน่วย และได้โล่'],astra:['Astra',7,'m','STARFALL','ดาวตกแรง 3 หน่วย และตัดตัวเลือกผิด ใน 2 คำถามถัดไป'],
-tempo:['Tempo',8,'s','ENCORE','หัวใจเต็ม โจมตี 2 หน่วย และได้พลังคืน 2 ช่อง'],skye:['Skye',9,'a','CRYSTAL RAIN','ฝนธนูแรง 3 หน่วย และได้ 200 แต้ม']};
+tempo:['Tempo',8,'s','ENCORE','หัวใจเต็ม โจมตี 2 หน่วย และได้พลังคืน 2 ช่อง'],skye:['Skye',9,'a','CRYSTAL RAIN','ฝนธนูแรง 3 หน่วย และได้ 200 แต้ม'],
+shade:['Shade',10,'a','MIDNIGHT','เงาห้าร่างรุมแรง 3 หน่วย และหลบการโจมตีได้ 2 ครั้ง'],cocoa:['Cocoa',11,'s','SUGAR RUSH','เค้กยักษ์แรง 3 หน่วย และเพิ่มหัวใจทุกครั้งที่ตอบถูก ตลอดการสู้นี้']};
 const TEAM_EN=['Team Hawk','Team Shark','Team Tiger','Team Snake','Team Wolf','Team Bull'],PRAISE=['Great job!','Excellent!','Well done!','Awesome!','Brilliant!','Nice work!'];
 const TEAM=[['ทีมเหยี่ยว','#ff9f1c'],['ทีมฉลาม','#25b8e8'],['ทีมเสือ','#ff4f79'],['ทีมงู','#4fc46a'],['ทีมหมาป่า','#b98cff'],['ทีมกระทิง','#f2e14c']];
 const SHAPE=['M12 2 23 21H1Z','M12 1 23 12 12 23 1 12Z','M12 1A11 11 0 1 0 12 23 11 11 0 1 0 12 1Z','M2 2H22V22H2Z'];
