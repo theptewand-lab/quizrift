@@ -1,13 +1,39 @@
 /* ---------- DATA ---------- */
 const WORLDS=[['Fire World','Emberoar'],['Underwater World','Tidalotl'],['Earth World','Thundertoise'],['Wind World','Dandelia'],['Ice World','Snowlette'],['Technology World','GLITCH']].map(([n,b])=>({n,b}));
-const ROLE={a:['โจมตี','ชาร์จพลัง','โจมตีครั้งหน้าแรง 3 หน่วย'],s:['ซัพพอร์ต','ฟื้นพลัง','เพิ่มหัวใจ 1 ดวง และโจมตี 1 หน่วย'],d:['ป้องกัน','โล่หนาม','ได้โล่ และโจมตี 1 หน่วย'],t:['ป่วน','ฉกแต้ม','ได้แต้ม 60 และโจมตี 1 หน่วย']};
+/* every hero has four skills of its own, one from each class; the main class adds a bonus */
+const CLS={
+f:{n:'FIGHTER',t:'นักสู้',c:'#ff4a3d',e:'แรง 1 และได้โล่',p:'แรง 2 เมื่อมีโล่อยู่แล้ว'},
+m:{n:'MAGE',t:'นักเวท',c:'#9b5cff',e:'ชาร์จ 1 ครั้ง แล้วครั้งต่อไปแรง 3',p:'ชาร์จแล้วแรง 4'},
+s:{n:'SUPPORT',t:'ซัพพอร์ต',c:'#1fb56b',e:'แรง 1 และเพิ่มหัวใจ 1 ดวง',p:'เพิ่มหัวใจ 2 ดวง'},
+a:{n:'ADC',t:'นักยิง',c:'#1398d8',e:'แรงเท่าจำนวนข้อที่ถูกติดกัน สูงสุด 3',p:'แรงเพิ่มอีก 1'}};
+const SKILL={
+blaze:['Flame Punch|หมัดเพลิง','Fireball|ลูกไฟ','Warm Drum|กลองอุ่นใจ','Spark Shot|ยิงประกายไฟ'],
+ember:['Wing Slash|ปีกฟาด','Solar Flare|เปลวสุริยะ','Healing Feather|ขนนกเยียวยา','Feather Storm|พายุขนนก'],
+marina:['Tail Whip|หางฟาด','Bubble Blast|ระเบิดฟองน้ำ','Sea Song|เพลงแห่งทะเล','Pearl Shot|กระสุนไข่มุก'],
+kraken:['Tentacle Smash|หนวดทุบ','Ink Spell|เวทหมึก','Lucky Paint|สีนำโชค','Ink Splash|สาดหมึก'],
+terra:['Shield Bash|กระแทกโล่','Vine Trap|กับดักเถาวัลย์','Forest Blessing|พรแห่งป่า','Seed Shot|ยิงเมล็ด'],
+boulder:['Rock Fist|กำปั้นหิน','Quake|แผ่นดินไหว','Moss Care|มอสเยียวยา','Stone Throw|ขว้างหิน'],
+zephyr:['Spin Kick|เตะหมุน','Whirlwind|ลมหมุน','Fresh Breeze|สายลมสดชื่น','Air Cutter|ใบมีดลม'],
+gale:['Fan Strike|พัดฟาด','Sky Dance|ระบำฟ้า','Gentle Wind|ลมโอบอุ้ม','Twin Fans|พัดคู่'],
+frost:['Ice Sword|ดาบน้ำแข็ง','Blizzard|พายุหิมะ','Snow Rest|พักใต้หิมะ','Icicle Shot|หอกน้ำแข็ง'],
+aurora:['Fox Claw|กรงเล็บจิ้งจอก','Northern Lights|แสงเหนือ','Lantern Glow|โคมอบอุ่น','Star Shot|ยิงดาว'],
+volt:['Shock Punch|หมัดไฟฟ้า','Code Storm|พายุโค้ด','System Repair|ซ่อมระบบ','Laser Beam|ลำแสงเลเซอร์'],
+nova:['Mirror Dash|พุ่งกระจก','Prism Light|แสงปริซึม','Reboot|รีบูต','Photon Shot|ยิงโฟตอน'],
+champ:['Flying Knee|เข่าลอย','Golden Aura|ออร่าทอง','Fighting Spirit|ใจนักสู้','Power Punch|หมัดส่งพลัง'],
+astra:['Book Smash|ตำราฟาด','Meteor|อุกกาบาต','Moonlight|แสงจันทร์รักษา','Star Dust|ละอองดาว'],
+tempo:['Lute Swing|ฟาดพิณ','High Note|โน้ตเสียงสูง','Sweet Melody|ทำนองหวาน','Music Arrow|ลูกศรดนตรี'],
+skye:['Bow Strike|คันธนูฟาด','Crystal Spell|เวทคริสตัล','First Aid|ปฐมพยาบาล','Triple Shot|ยิงสามดอก']};
+const skillOf=(ch,k)=>SKILL[ch]['fmsa'.indexOf(k)].split('|');
+/* name, element, main class, ultimate, what it does */
 const CH={
-blaze:['Flare',0,'a','INFERNO','โจมตีแรง 4 หน่วย'],ember:['Phoebe',0,'s','REBIRTH','หัวใจเต็ม และโจมตี 2 หน่วย'],
-marina:['Pearl',1,'s','HIGH TIDE','หัวใจเต็ม ได้โล่ และโจมตี 2 หน่วย'],kraken:['Inky',1,'t','BLACK INK','โจมตี 3 หน่วย และพ่นหมึกใส่จอคนที่นำอยู่'],
-terra:['Clover',2,'d','SANCTUARY','ไม่เสียหัวใจตลอดการสู้นี้ และโจมตี 2 หน่วย'],boulder:['Pebble',2,'a','EARTHBREAK','ทุบแรง 3 หน่วย และมอนสเตอร์มึน 1 ตา'],
-zephyr:['Swirly',3,'t','SKY HEIST','ฉกแต้ม 300 และโจมตี 2 หน่วย'],gale:['Plume',3,'a','TWIN STORM','โจมตีสองเท่าตลอดการสู้นี้'],
-frost:['Snowy',4,'d','TIME FREEZE','แช่แข็งมอนสเตอร์ 2 ตา และโจมตี 2 หน่วย'],aurora:['Luma',4,'s','CLEAR SKY','ตัดตัวเลือกผิด 2 ข้อ ใน 3 คำถามถัดไป'],
-volt:['Byte',5,'t','OVERRIDE','แฮ็ก Ultimate ของฮีโร่คนอื่นมาใช้แบบสุ่ม'],nova:['Mimi',5,'d','MIRROR','ตอบผิดเมื่อไร มอนสเตอร์เจ็บแทน ตลอดการสู้นี้']};
+blaze:['Flare',0,'f','INFERNO','โจมตีแรง 4 หน่วย'],ember:['Phoebe',0,'s','REBIRTH','หัวใจเต็ม และโจมตี 2 หน่วย'],
+marina:['Pearl',1,'s','HIGH TIDE','หัวใจเต็ม ได้โล่ และโจมตี 2 หน่วย'],kraken:['Inky',1,'m','BLACK INK','โจมตี 3 หน่วย และพ่นหมึกใส่จอคนที่นำอยู่'],
+terra:['Clover',2,'f','SANCTUARY','ไม่เสียหัวใจตลอดการสู้นี้ และโจมตี 2 หน่วย'],boulder:['Pebble',2,'f','EARTHBREAK','ทุบแรง 3 หน่วย และมอนสเตอร์มึน 1 ตา'],
+zephyr:['Swirly',3,'m','SKY HEIST','ฉกแต้ม 300 และโจมตี 2 หน่วย'],gale:['Plume',3,'a','TWIN STORM','โจมตีสองเท่าตลอดการสู้นี้'],
+frost:['Snowy',4,'m','TIME FREEZE','แช่แข็งมอนสเตอร์ 2 ตา และโจมตี 2 หน่วย'],aurora:['Luma',4,'s','CLEAR SKY','ตัดตัวเลือกผิด ใน 3 คำถามถัดไป'],
+volt:['Byte',5,'a','OVERRIDE','แฮ็กท่าไม้ตายของฮีโร่คนอื่นมาใช้แบบสุ่ม'],nova:['Mimi',5,'a','MIRROR','ตอบผิดเมื่อไร มอนสเตอร์เจ็บแทน ตลอดการสู้นี้'],
+champ:['Champ',6,'f','EIGHT LIMBS','หมัด ศอก เข่า เตะ แรง 3 หน่วย และได้โล่'],astra:['Astra',7,'m','STARFALL','ดาวตกแรง 3 หน่วย และตัดตัวเลือกผิด ใน 2 คำถามถัดไป'],
+tempo:['Tempo',8,'s','ENCORE','หัวใจเต็ม โจมตี 2 หน่วย และได้พลังคืน 2 ช่อง'],skye:['Skye',9,'a','CRYSTAL RAIN','ฝนธนูแรง 3 หน่วย และได้ 200 แต้ม']};
 const TEAM_EN=['Team Hawk','Team Shark','Team Tiger','Team Snake','Team Wolf','Team Bull'],PRAISE=['Great job!','Excellent!','Well done!','Awesome!','Brilliant!','Nice work!'];
 const TEAM=[['ทีมเหยี่ยว','#ff9f1c'],['ทีมฉลาม','#25b8e8'],['ทีมเสือ','#ff4f79'],['ทีมงู','#4fc46a'],['ทีมหมาป่า','#b98cff'],['ทีมกระทิง','#f2e14c']];
 const SHAPE=['M12 2 23 21H1Z','M12 1 23 12 12 23 1 12Z','M12 1A11 11 0 1 0 12 23 11 11 0 1 0 12 1Z','M2 2H22V22H2Z'];

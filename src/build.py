@@ -1,7 +1,7 @@
 r=lambda f:open(f,encoding='utf8').read()
 import json,base64
 u=lambda f:'data:image/webp;base64,'+base64.b64encode(open('img/'+f+'.webp','rb').read()).decode()
-H='blaze ember marina kraken terra boulder zephyr gale frost aurora volt nova'.split()
+H='blaze ember marina kraken terra boulder zephyr gale frost aurora volt nova champ astra tempo skye'.split()
 ART=json.dumps({'maps':[u(f'map{i}') for i in range(6)],'bosses':[u(f'boss{i}') for i in range(6)],'mons':[u(f'mon{i}') for i in range(6)],'places':[[u(f'lm{w}{k}') for k in range(5)] for w in range(6)],'heroes':{h:u('hero_'+h) for h in H}})
 open('../index.html','w',encoding='utf8').write(f'''<!DOCTYPE html>
 <html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
@@ -13,4 +13,4 @@ open('../index.html','w',encoding='utf8').write(f'''<!DOCTYPE html>
 <script>
 const ART={ART};
 {r('art.js')}
-{''.join(r(f) for f in ['core.js','demo.js','sound.js','mini.js','vfx.js','city.js','adv.js','qform.js','host.js','start.js'])}</script></body></html>''')
+{''.join(r(f) for f in ['core.js','demo.js','sound.js','mini.js','vfx.js','learn.js','city.js','adv.js','qform.js','host.js','start.js'])}</script></body></html>''')

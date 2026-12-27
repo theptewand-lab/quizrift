@@ -104,6 +104,10 @@ gale(){this.z(t,.5,400,.4,3500,'bandpass',2.5,1,.2);this.z(t+.5,.6,500,.45,5000,
 frost(){for(let k=0;k<6;k++)this.n(1500-k*90,t+k*(.08+k*.025),.05,'square',.11);this.n(2400,t+.95,.8,'sine',.1,0,1)},
 aurora(){[72,76,79,83,86,91,95].forEach((m,i)=>this.n(mf(m),t+i*.09,1,'sine',.09,0,1,.05))},
 volt(){for(let k=0;k<14;k++)this.n([220,1760,440,990,1320][k%5],t+k*.055,.05,'square',.1);this.z(t+.7,.4,5000,.25,500,'bandpass',1,1)},
+champ(){for(let k=0;k<8;k++){this.n(k===7?80:190+k*22,t+k*.11+(k===7?.2:0),.14,'sine',.5,40);this.z(t+k*.11,.08,1500+k*300,.3,300,'bandpass',1,1)}},
+astra(){for(let k=0;k<9;k++){const f=2600-k*140;this.n(f,t+k*.11,.3,'triangle',.08,f/5,1);this.z(t+.2+k*.11,.18,900,.2,120,'lowpass',1,1)}},
+tempo(){[60,64,67,72,76,79,84,88].forEach((m,i)=>{this.n(mf(m),t+i*.12,.6,'triangle',.14,0,1);this.n(mf(m-12),t+i*.12,.3,'square',.04)})},
+skye(){this.n(300,t,.3,'triangle',.14,1800,1);for(let k=0;k<12;k++)this.z(t+.3+k*.06,.07,5200-k*180,.22,900,'bandpass',4,1)},
 nova(){this.n(400,t,.6,'triangle',.16,3200,1);this.n(3200,t+.6,.6,'triangle',.14,400,1);this.z(t+.58,.2,6000,.3,0,'highpass',1,1)}}[u]||(()=>{})).call(this)}};
 {const v=(()=>{try{return JSON.parse(localStorage.getItem('lastcore.snd'))}catch{return null}})();if(Array.isArray(v))[Snd.on,Snd.mu,Snd.vo]=v;
 addEventListener('pointerdown',()=>Snd.wake(),{capture:true});addEventListener('keydown',()=>Snd.wake(),{capture:true});

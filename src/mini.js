@@ -8,7 +8,7 @@ const shuf=a=>[...a].sort(()=>Math.random()-.5);
 const say=(txt)=>Snd.say(txt,1,1);
 const WORDS=['adventure','treasure','volcano','ocean','forest','thunder','crystal','island','monster','castle','journey','courage','mystery','explore','victory','machine','weather','ancient','whisper','diamond'];
 const SENT=['Practice makes perfect every day','She has never been to London before','We should protect our natural environment','He was reading when the phone rang','Learning English opens many new doors','They will arrive at the airport tomorrow'];
-function bankWords(){const w=new Set;for(const q of Bank){const a=q.c[q.a];if(/^[a-z]{4,10}$/i.test(a))w.add(a.toLowerCase())}return w.size>=6?[...w]:[...w,...WORDS]}
+function bankWords(){const w=new Set;for(const q of Bank){const a=q.c[q.a];if(/^[a-z]{4,10}$/i.test(a))w.add(a.toLowerCase())}for(const k of M?.wb||[]){const x=vocab(k)[0];if(/^[a-z]{4,10}$/.test(x))w.add(x)}return w.size>=6?[...w]:[...w,...WORDS]}
 function bankSent(){const l=Bank.map(q=>/_{2,}/.test(q.q)&&!q.q.includes('\n')?q.q.replace(/_{2,}/,q.c[q.a]).replace(/\s+/g,' ').trim():'').filter(s=>/^[\x20-\x7e’]+$/.test(s)&&!/["?]/.test(s)&&s.split(' ').length>=5&&s.split(' ').length<=11);return l.length>=3?l:[...l,...SENT]}
 const pics=()=>[...ART.places.flat()];
 const MG={
