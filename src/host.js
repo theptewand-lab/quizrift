@@ -9,7 +9,7 @@ const pub=()=>{const q=G.qs.map(({id,q,c,a,l})=>({id,q,c,a,l:l||0}));return q};
 const snap=()=>({k:'s',ph:G.phase,ws:G.cfg.worlds,dbl:G.dbl>Date.now(),pz:!!G.pz,...(G.phase==='end'?{top:rankP().map(p=>p.id)}:{})});
 const cast=()=>{Net.pub('s',snap());save()};
 const link=()=>location.href.split('#')[0]+'#r'+G.code;
-function setup(){world(0);const sets=loadSets();let qs=usedQs(sets);const o0=store.get('cfg3')||{},cfg={teams:4,mins:40,worlds:[0,1,2,3,4,5],...o0};const old=store.get('host3');
+function setup(){world(0);Snd.play('title');const sets=loadSets();let qs=usedQs(sets);const o0=store.get('cfg3')||{},cfg={teams:4,mins:40,worlds:[0,1,2,3,4,5],...o0};const old=store.get('host3');
   const draw=()=>{app.innerHTML=`<div class="setup"><header class="row"><h1>เตรียมห้องเกม</h1><span style="flex:1"></span><button class="b" id="back">หน้าแรก</button>${old&&old.phase!=='end'?`<button id="resume">กลับไปห้อง ${E(old.code)}</button>`:''}</header>
   <section class="panel" id="sets"></section>
   <section class="panel" style="display:grid;gap:14px"><h2 style="margin:0">โลกที่เปิดให้เล่น</h2><div class="wl">${WORLDS.map((w,i)=>`<button data-wd="${i}" class="${cfg.worlds.includes(i)?'on':''}" aria-pressed="${cfg.worlds.includes(i)}">${w.n.replace(' World','')}</button>`).join('')}</div><p class="note" id="sum"></p>

@@ -2,7 +2,8 @@
 const mf=m=>440*2**((m-69)/12);
 /* root, bpm, chords [offset, minor?], melody in eighths (semitones over root, _ = rest), lead wave, kick/snare/hat in 16ths, ambience */
 const SONG={
-lobby:{r:60,b:116,c:[[0,0],[9,1],[5,0],[7,0]],m:'0 4 7 4 12 _ 9 7 9 _ 7 4 7 _ _ 4 5 9 12 9 14 12 9 _ 11 _ 7 9 11 14 _ _',w:'square',k:'x...x...x...x.x.',s:'....x.......x...',h:'..x...x...x...x.'},
+title:{r:55,b:126,c:[[0,1],[8,0],[3,0],[10,0]],m:'12 _ 7 12 15 _ 14 12 15 _ 12 15 20 _ 19 15 19 _ 15 19 22 _ 20 19 17 _ 14 17 22 _ _ _',c2:[[8,0],[10,0],[0,1],[7,0]],m2:'8 _ 7 8 12 _ 8 _ 10 _ 8 10 14 _ 10 _ 15 _ 12 _ 7 12 15 _ 14 _ 11 _ 7 _ 11 14',w:'square',k:'x..x..x.x..x..x.',s:'....x.......x.xx',h:'x.x.x.x.x.x.x.x.'},
+lobby:{r:60,b:116,c:[[0,0],[9,1],[5,0],[7,0]],m:'0 4 7 4 12 _ 9 7 9 _ 7 4 7 _ _ 4 5 9 12 9 14 12 9 _ 11 _ 7 9 11 14 _ _',c2:[[5,0],[7,0],[4,1],[9,1]],m2:'9 _ 12 _ 17 _ 16 14 11 _ 14 _ 19 _ 17 16 16 _ 14 11 7 _ 11 14 12 _ _ 9 12 16 12 _',w:'square',k:'x...x...x...x.x.',s:'....x.......x...',h:'..x...x...x...x.'},
 0:{r:57,b:138,c:[[0,1],[0,1],[8,0],[10,0]],m:'0 _ 0 3 5 _ 3 0 7 _ 5 3 0 _ -2 _ 8 _ 7 8 10 _ 8 7 5 _ 7 5 3 2 0 _',w:'sawtooth',k:'x..x..x.x..x..x.',s:'....x..x....x.xx',h:'x.x.x.x.x.x.x.x.',a:'fire'},
 1:{r:65,b:92,c:[[0,0],[2,0],[9,1],[7,0]],m:'7 _ 11 _ 12 _ 11 7 6 _ 9 _ 14 _ _ 11 9 _ 12 _ 16 _ 14 12 11 _ 7 _ 14 _ _ _',w:'sine',k:'x.......x..x....',s:'............x...',h:'....x.......x...',a:'water'},
 2:{r:55,b:108,c:[[0,0],[5,0],[0,0],[7,0]],m:'12 _ 7 12 16 14 12 _ 9 _ 12 9 17 16 14 _ 12 7 4 7 12 _ 16 _ 14 11 7 11 14 _ _ _',w:'triangle',k:'x...x..xx...x...',s:'..x...x...x...x.',h:'x..xx..xx..xx..x',a:'earth'},
@@ -24,7 +25,7 @@ const Snd={on:true,mu:true,vo:true,c:null,song:null,mode:'map',hurry:0,last:{},
   fx(k,x=0){if(!this.on||!this.c||this.c.state==='suspended')return;const T=this.c.currentTime;if(T-(this.last[k]??-9)<(GAP[k]??.05))return;this.last[k]=T;FX[k]?.call(this,x)},
   play(id,mode='map'){this.mode=mode;this.hurry=0;if(this.song===id)return;this.song=id;this.i=0;if(this.c)this.nt=this.c.currentTime+.12;this.iv??=setInterval(()=>this.tick(),60)},
   tick(){if(!this.c||this.song==null||this.c.state!=='running')return;if(!this.nt||this.nt<this.c.currentTime-.5)this.nt=this.c.currentTime+.05;while(this.nt<this.c.currentTime+.22){this.step(this.nt,this.i++);this.nt+=15/SONG[this.song].b/(this.hurry?1.22:1)}},
-  step(t,i){const S=SONG[this.song],b=this.mb,q=this.mode==='q',f=this.mode==='act',s=i%16,bar=(i>>4)%4,[o,mi]=S.c[bar],R=S.r+o,ch=[0,mi?3:4,7,12],e=15/S.b;
+  step(t,i){const S=SONG[this.song],b=this.mb,q=this.mode==='q',f=this.mode==='act',s=i%16,bar=(i>>4)%4,B=S.m2&&(i>>6)&1,[o,mi]=(B?S.c2:S.c)[bar],R=S.r+o,ch=[0,mi?3:4,7,12],e=15/S.b;
     if(S.k[s]==='x'&&!(q&&s%8)){this.n(150,t,.16,'sine',f?.5:.38,42,0,.002,b)}
     if(S.s[s]==='x'&&!q||f&&s%8===4){this.z(t,.12,1900,.16,0,'bandpass',.7,0,.002,b);this.n(210,t,.08,'triangle',.12,120,0,.002,b)}
     if(S.h[s]==='x'||(f||this.hurry)&&s%2===0)this.z(t,.035,8500,q?.045:.07,0,'highpass',1,0,.002,b);
@@ -32,7 +33,7 @@ const Snd={on:true,mu:true,vo:true,c:null,song:null,mode:'map',hurry:0,last:{},
     if(s===0&&!q)ch.slice(0,3).forEach(k=>this.n(mf(R+k),t,e*15,'sine',.045,0,1,.15,b));
     if(q){if(s%2===0)this.n(mf(R+ch[(i>>1)%4]),t,e*1.6,'triangle',.075,0,0,.004,b)}
     else{if(s%2===0)this.n(mf(R+12+ch[(i>>1)%4]),t,e*1.4,'sine',.05,0,1,.004,b);
-      if(s%2===0){const M=(S.ml??=S.m.split(' '))[(i>>1)%32];if(M!=='_')this.n(mf(S.r+12+ +M),t,e*2.4,S.w,{square:.045,sawtooth:.05,triangle:.12,sine:.12}[S.w],0,1,.008,b)}}
+      if(s%2===0){const M=(B?S.mb??=S.m2.split(' '):S.ml??=S.m.split(' '))[(i>>1)%32];if(M!=='_')this.n(mf(S.r+12+ +M),t,e*2.4,S.w,{square:.045,sawtooth:.05,triangle:.12,sine:.12}[S.w],0,1,.008,b)}}
     if(i%8===0&&Math.random()<.6)AMB[S.a]?.call(this,t,b)},
   say(txt,cut,force){try{if(!(this.vo||force)||!this.on&&!force||!window.speechSynthesis)return false;const u=new SpeechSynthesisUtterance(txt.replace(/_{2,}/g,' blank ')),th=/[ก-๙]/.test(txt);u.lang=th?'th-TH':'en-US';const v=speechSynthesis.getVoices().filter(v=>v.lang.replace('_','-').startsWith(th?'th':'en-US'));u.voice=v.find(x=>/Samantha|Google US|Natural|Aria|Kanya/i.test(x.name))||v[0]||null;u.rate=.96;u.pitch=1.08;if(cut)speechSynthesis.cancel();u.onstart=()=>this.duck(.16);u.onend=u.onerror=()=>this.duck(.5);speechSynthesis.speak(u);return true}catch{return false}},
   duck(v){if(this.c&&this.mb)this.mb.gain.setTargetAtTime(this.on&&this.mu?v:0,this.c.currentTime,.12)},
