@@ -1,3 +1,6 @@
+import re,collections
+_n=collections.Counter(re.findall(r'^(?:async )?function (\w+)',''.join(open(f,encoding='utf8').read()+'\n' for f in __import__('glob').glob('*.js')),re.M))
+assert max(_n.values())==1,[k for k,v in _n.items() if v>1]
 r=lambda f:open(f,encoding='utf8').read()
 import json,base64
 u=lambda f:'data:image/webp;base64,'+base64.b64encode(open('img/'+f+'.webp','rb').read()).decode()
