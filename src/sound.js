@@ -45,7 +45,7 @@ earth(t,b){const f=2100+Math.random()*900;for(let k=0;k<3;k++)this.n(f,t+k*.1,.0
 wind(t,b){this.z(t,1.1,500,.06,1500,'bandpass',2,0,.4,b)},
 ice(t,b){for(let k=0;k<3;k++)this.n(mf(96+[0,3,7,10][rnd(4)]),t+k*.12,.5,'sine',.018,0,1,.004,b)},
 tech(t,b){for(let k=0;k<4;k++)this.n(600+rnd(8)*220,t+k*.05,.03,'square',.012,0,0,.002,b)}};
-const GAP={step:.09,hit:.07,lock:.04,shield:.12,heal:.15,steal:.15,charge:.15,gift:.12,join:.05,thaw:.3,tick:.4};
+const GAP={boom:.09,slash:.06,zap:.06,step:.09,hit:.07,lock:.04,shield:.12,heal:.15,steal:.15,charge:.15,gift:.12,join:.05,thaw:.3,tick:.4};
 const FX={
 click(){this.n(720,0,.05,'square',.05,980)},
 join(){const m=72+[0,2,4,7,9,12][rnd(6)];this.arp([m,m+7],.07,.16,'triangle',.15)},
@@ -82,6 +82,11 @@ power(){this.n(80,0,.8,'sawtooth',.16,1300,1,.3);this.arp([72,79,84],.09,.3,'squ
 pause(){this.arp([79,72],.12,.15,'triangle',.14)},
 dead(){for(let k=0;k<7;k++){this.z(k*.14,.35,900-k*90,.4,90,'lowpass',1,1);this.n(180-k*14,k*.14,.25,'square',.12,40)}this.n(1500,.2,1.3,'triangle',.12,60,1)},
 win(){[[72,76,79],[72,76,79],[72,76,79],[77,81,84],[79,83,86],[84,88,91]].forEach((c,i)=>c.forEach(m=>this.n(mf(m),[0,.14,.28,.42,.7,.98][i],[.12,.12,.12,.26,.26,1][i],'square',.055,0,1)));this.n(mf(36),.98,1,'triangle',.3);FX.cheer.call(this)},
+dash(){this.z(0,.28,700,.3,4200,'bandpass',1.2,1,.03);this.n(260,0,.2,'triangle',.1,900)},
+slash(){this.z(0,.16,5200,.34,900,'bandpass',1.3,1);this.n(1500,0,.12,'sawtooth',.045,260)},
+boom(){this.z(0,.55,900,.5,60,'lowpass',1,1);this.n(110,0,.45,'sine',.55,30)},
+zap(){this.n(1900,0,.1,'sawtooth',.09,140);this.z(0,.09,6500,.2,0,'highpass')},
+wave(){this.z(0,1.2,250,.5,2200,'lowpass',1,1,.5)},
 win1(){this.arp([67,72,76,79,84],.08,.3,'square',.09);this.z(.3,.6,5000,.08,0,'highpass',1,1)},
 cheer(){this.z(.5,2.6,1300,.2,900,'bandpass',.5,1,.6);for(let k=0;k<34;k++)this.z(.5+Math.random()*2,.03,1200+rnd(1800),.13,0,'bandpass',1.2)},
 lose(){[67,66,65,64].forEach((m,i)=>this.n(mf(m),i*.32,i<3?.28:1.1,'sawtooth',.11,i<3?0:mf(61),1,.02))},
