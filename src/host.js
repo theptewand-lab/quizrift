@@ -5,7 +5,7 @@ const save=()=>{if(G)store.set('host3',G)};
 const total=p=>p.d||0;
 const rankP=()=>PL().sort((a,b)=>b.s-a.s);
 const pub=()=>{const q=G.qs.map(({id,q,c,a,l})=>({id,q,c,a,l:l||0}));return q};
-const snap=()=>({k:'s',ph:G.phase,ws:G.cfg.worlds,dbl:G.dbl>Date.now(),pz:!!G.pz,...(G.phase==='end'?{top:rankP().map(p=>p.id),aw:Object.fromEntries(awards().map(a=>[a.p.id,a.en+' '+a.th]))}:{})});
+const snap=()=>({k:'s',ph:G.phase,ws:G.cfg.worlds,dbl:G.dbl>Date.now(),dl:Math.max(0,(G.dbl||0)-Date.now()),pz:!!G.pz,...(G.phase==='end'?{top:rankP().map(p=>p.id),aw:Object.fromEntries(awards().map(a=>[a.p.id,a.en+' '+a.th]))}:{})});
 const cast=()=>{Net.pub('s',snap());save()};
 const link=()=>location.href.split('#')[0]+'#r'+G.code;
 function setup(){world(0);Snd.play('title');const sets=loadSets();let qs=usedQs(sets);const o0=store.get('cfg3')||{},cfg={teams:4,mins:40,worlds:[0,1,2,3,4,5],...o0};const old=store.get('host3');
@@ -141,7 +141,7 @@ function cmd(c){Snd.wake();
   if(c==='fin'){if(!H.sure){H.sure=1;ctlUp();setTimeout(()=>{H.sure=0;ctlUp()},3500);return}H.sure=0;finish()}
   if(c==='new'){Net.close();clearInterval(window.hiv);G=null;store.set('host3',null);setup()}
   if(c==='bots'){const k=Object.keys(CH);for(let i=0;i<8;i++)join('bot'+uid(),'Bot '+(PL().length+1),k[rnd(k.length)],true)}
-  if(c==='raid')raid();if(c==='dbl'){G.dbl=Date.now()+6e4;cast();ctlUp();Snd.fx('power');Snd.say('Double points!',1)}if(c==='heal'){Net.pub('s',{k:'heal'});Snd.fx('heal');toast('เติมหัวใจแล้ว')}if(c==='more'){G.end+=3e5;toast('เพิ่ม 5 นาที');save()}
+  if(c==='raid')raid();if(c==='dbl'){G.dbl=Date.now()+6e4;cast();ctlUp();dblHost();dblClock(G.dbl);Snd.say('Double points!',1)}if(c==='heal'&&rare('heal',2500)){Net.pub('s',{k:'heal'});healHost()}if(c==='more'){G.end+=3e5;toast('เพิ่ม 5 นาที');save()}
   if(c==='pz'&&G.raid)return toast('รอปราบ GLITCH ให้เสร็จก่อน');if(c==='pz'){if(G.pz){G.end+=Date.now()-G.pz;G.pz=0}else G.pz=Date.now();Snd.fx('pause');cast();ctlUp()}
   if(c==='atk'){G.noa=!G.noa;save();ctlUp();toast(G.noa?'ปิดปืนใหญ่ป่วนเพื่อนแล้ว':'เปิดปืนใหญ่ป่วนเพื่อนแล้ว')}
   if(c==='fxl'){G.fxm=(fxm()+1)%3;fxSet();H.sl=[];Vfx.p.length=Vfx.q.length=0;store.set('fxm',G.fxm);save();ctlUp();toast(['เต็ม: โชว์เอฟเฟกต์ของทุกคน','พอดี: ทุกคนมีเอฟเฟกต์เล็ก และมีคู่เด่นขนาดเต็ม','น้อย: แผนที่สะอาด ดูแค่ชื่อกับอันดับ'][G.fxm])}
@@ -152,6 +152,6 @@ function cmd(c){Snd.wake();
   if(c==='qs'){const d=$('#drawer');d.hidden=false;d.innerHTML='<div class="row"><span style="flex:1"></span><button id="dx">ปิด</button></div><div id="ds"></div>';$('#dx').onclick=()=>d.hidden=true;setsUI($('#ds'),loadSets(),l=>{if(!l.length)return toast('ชุดที่เปิดใช้ยังไม่มีคำถาม เกมใช้คำถามเดิมไปก่อน');G.qs=l.map(q=>{const o=G.qs.find(x=>x.id===q.id);return{...q,n:o?.n||0,ok:o?.ok||0}});Net.pub('s',{k:'b',qs:pub()});save()})}}
 function loop(){if(!G)return;const now=Date.now();H.tick++;if(H.tick%4===0)sweep(now);if(H.tick%20===0)Net.pub('s',snap());if(G.phase!=='play')return;
   if(G.raid)return;
-  if(!G.pz){if(H.tick%[2,3,10][fxm()]===0)weather();if(fxm()<2&&H.tick%[44,72][fxm()]===22)spectacle();if(H.tick%4===0)camera();if(H.tick%40===1||!$('#wod')?.textContent)wod()}if(G.pz)return;if(G.dbl&&now>G.dbl){G.dbl=0;cast();ctlUp()}
+  if(!G.pz){if(H.tick%[2,3,10][fxm()]===0)weather();if(fxm()<2&&H.tick%[44,72][fxm()]===22)spectacle();if(H.tick%4===0)camera();if(H.tick%40===1||!$('#wod')?.textContent)wod()}if(G.pz)return;if(G.dbl&&now>G.dbl){G.dbl=0;dblClock(0);cast();ctlUp()}
   if(H.tick%4===0){PL().forEach(p=>{if(p.bot&&Math.random()<.14)event(p,p.q===9||H.wk?.[p.id]?.mb?(p.q!==9&&Math.random()<.25?'ko':'sk'+'fmsa'[rnd(4)]+(1+rnd(4))+(p.q===9?'b':'')):'h4');if(!p.bot||Math.random()>.09)return;p.nq+=2;p.ok+=rnd(3);p.s+=250+rnd(300);p.q++;p.d++;if(Math.random()<.15)event(p,'ult:'+p.ch);else if(Math.random()<.3)event(p,'ko');if(p.q>=10){p.q=0;const w=G.cfg.worlds[p.i],n=G.cfg.worlds.length;p.i=(p.i+1)%n;let f=0;if(p.d%(n*10)===0){p.rd++;f=1}event(p,f?'fin':'w'+w)}else event(p,'q')});board();monsT();const l=Math.max(0,G.end-now),s=Math.floor(l/1000),c=$('#clk');c.textContent=`${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`;c.classList.toggle('hot',s<60);Snd.hurry=s<60;if(s===60)Snd.say('One minute left!');if(s<=10&&s>0)Snd.fx('tick',s);if(l<=0)finish()}
   if(H.tick%40===0)save()}

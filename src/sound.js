@@ -80,6 +80,8 @@ fall(){this.n(520,0,.9,'triangle',.18,60,1);this.z(.85,.3,300,.35,80,'lowpass')}
 up(){this.arp([60,67,72,79],.08,.25,'square',.09)},
 glitch(){for(let k=0;k<11;k++)this.n([90,1800,240,3200,60,900][k%6]+rnd(200),k*.035,.03,'square',.1);this.z(0,.3,5000,.22,300,'bandpass',2,1);this.z(.16,.12,900,.25,7000,'bandpass',4,1)},
 alarm(){for(let k=0;k<4;k++){this.n(660,k*.3,.15,'square',.12);this.n(880,k*.3+.15,.15,'square',.12)}},
+healall(){this.arp([60,64,67,72,76,79,84,88],.07,.4,'sine',.16);this.arp([72,76,79,84],.14,.5,'triangle',.08);this.z(.1,.8,2500,.08,9000,'bandpass',1.5,1)},
+dbl(){this.n(70,0,.6,'sawtooth',.16,900,1,.3);[76,83,76,83,88,95].forEach((m,i)=>this.n(mf(m),.3+i*.08,.2,'square',.09,0,1));this.z(.3,.5,8000,.12,5000,'highpass',1,1)},
 power(){this.n(80,0,.8,'sawtooth',.16,1300,1,.3);this.arp([72,79,84],.09,.3,'square',.09)},
 pause(){this.arp([79,72],.12,.15,'triangle',.14)},
 dead(){for(let k=0;k<7;k++){this.z(k*.14,.35,900-k*90,.4,90,'lowpass',1,1);this.n(180-k*14,k*.14,.25,'square',.12,40)}this.n(1500,.2,1.3,'triangle',.12,60,1)},

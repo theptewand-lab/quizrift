@@ -16,4 +16,9 @@ open('../index.html','w',encoding='utf8').write(f'''<!DOCTYPE html>
 <script>
 const ART={ART};
 {r('art.js')}
-{''.join(r(f) for f in ['core.js','demo.js','sound.js','mini.js','vfx.js','learn.js','fun.js','isle.js','war.js','raid.js','city.js','adv.js','qform.js','host.js','start.js'])}</script></body></html>''')
+{''.join(r(f) for f in ['core.js','demo.js','sound.js','mini.js','vfx.js','learn.js','fun.js','isle.js','war.js','raid.js','gift.js','city.js','adv.js','qform.js','host.js','start.js'])}</script></body></html>''')
+# the finished page must parse as one script: catches any name used twice across files
+import subprocess,tempfile,os
+for _m in re.findall(r'<script>(.*?)</script>',open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','index.html'),encoding='utf8').read(),re.S):
+    _f=tempfile.NamedTemporaryFile('w',suffix='.js',delete=False,encoding='utf8');_f.write(_m);_f.close();_r=subprocess.run(['node','--check',_f.name],capture_output=True,text=True);os.unlink(_f.name)
+    assert _r.returncode==0,[l for l in _r.stderr.splitlines() if 'Error' in l]
